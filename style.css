@@ -56,6 +56,12 @@ h1 {
     color: #f44336;
 }
 
+.last-updated {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 10px;
+}
+
 #refresh-btn {
     background: linear-gradient(45deg, #f7931a, #ff6b35);
     color: white;

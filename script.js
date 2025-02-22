@@ -20,6 +20,7 @@ async function fetchBitcoinPrice() {
 function updatePriceDisplay(price) {
     const priceElement = document.querySelector('.price');
     const changeElement = document.querySelector('.change');
+    const lastUpdatedElement = document.getElementById('last-updated-time');
 
     priceElement.textContent = `$${price.toLocaleString()}`;
 
@@ -30,6 +31,9 @@ function updatePriceDisplay(price) {
         changeElement.textContent = `${change >= 0 ? '+' : ''}$${change.toFixed(2)} (${percentChange}%)`;
         changeElement.className = change >= 0 ? 'change positive' : 'change negative';
     }
+
+    const now = new Date();
+    lastUpdatedElement.textContent = now.toLocaleTimeString();
 
     lastPrice = price;
 }
