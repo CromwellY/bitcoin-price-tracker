@@ -1,5 +1,6 @@
 let lastPrice = null;
 let alerts = [];
+let priceHistory = [];
 
 async function fetchBitcoinPrice() {
     try {
@@ -35,6 +36,16 @@ function updatePriceDisplay(price) {
     const now = new Date();
     lastUpdatedElement.textContent = now.toLocaleTimeString();
 
+    priceHistory.push({
+        price: price,
+        time: now
+    });
+
+    if (priceHistory.length > 10) {
+        priceHistory.shift();
+    }
+
+    updateHistoryDisplay();
     lastPrice = price;
 }
 
@@ -89,6 +100,21 @@ function updateAlertsDisplay() {
             <button onclick="removeAlert(${alert.id})" style="background: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">Remove</button>
         `;
         container.appendChild(alertDiv);
+    });
+}
+
+function updateHistoryDisplay() {
+    const container = document.getElementById('price-history');
+    container.innerHTML = '';
+
+    priceHistory.slice().reverse().forEach(entry => {
+        const historyDiv = document.createElement('div');
+        historyDiv.className = 'history-item';
+        historyDiv.innerHTML = `
+            <span class="history-price">$${entry.price.toLocaleString()}</span>
+            <span class="history-time">${entry.time.toLocaleTimeString()}</span>
+        `;
+        container.appendChild(historyDiv);
     });
 }
 
